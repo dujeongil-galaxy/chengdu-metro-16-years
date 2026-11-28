@@ -1,1 +1,853 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>成都地铁16年 · 从1条线到758公里 | 线网生长全记录</title>
+<meta name="description" content="按真实开通时间复刻成都地铁16年线网生长：2010年1号线18.5公里，到2026年18条线路758公里、日均650万人次。含动态生长线网图与客流数据。">
+<meta property="og:title" content="成都地铁16年 · 从1条线到758公里">
+<meta property="og:description" content="按真实开通时间，把每一条线路重新“开”一遍。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b1220'/%3E%3Cpath d='M8 24 L16 8 L24 24' stroke='%233ea6ff' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#070b12;
+  --bg2:#0a1018;
+  --panel:#0d1521;
+  --panel2:#111b2a;
+  --line:#1b2737;
+  --text:#e9eff7;
+  --muted:#8b9bb0;
+  --dim:#5d6c80;
+  --blue:#3ea6ff;
+  --cyan:#2fd4c5;
+  --red:#ff5a5f;
+  --gold:#f2b53c;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{
+  margin:0;
+  background:
+    radial-gradient(1100px 700px at 78% -8%, rgba(62,166,255,.16), transparent 60%),
+    radial-gradient(900px 600px at 6% 22%, rgba(47,212,197,.09), transparent 62%),
+    var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",Inter,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+  background-size:56px 56px;
+  mask-image:radial-gradient(circle at 50% 30%,#000 0%,transparent 78%);
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+a{color:inherit}
+.mono{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+
+/* ---------- nav ---------- */
+nav{position:sticky;top:0;z-index:30;backdrop-filter:blur(14px);background:rgba(7,11,18,.72);border-bottom:1px solid rgba(255,255,255,.06)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.04em;font-size:14px}
+.brand .dot{width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px var(--cyan)}
+.brand small{color:var(--dim);font-weight:500;letter-spacing:.12em;font-size:11px}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:13px;color:var(--muted)}
+nav a{text-decoration:none;transition:.2s}
+nav a:hover{color:var(--blue)}
+@media (max-width:760px){nav ul{display:none}}
+
+/* ---------- hero ---------- */
+header.hero{padding:88px 0 46px;position:relative}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.22em;color:var(--cyan);border:1px solid rgba(47,212,197,.32);padding:7px 14px;border-radius:999px;background:rgba(47,212,197,.06)}
+h1{font-size:clamp(46px,8.2vw,104px);line-height:1.02;margin:26px 0 0;letter-spacing:-.02em;font-weight:800}
+h1 .num{background:linear-gradient(100deg,#fff 10%,#8fd0ff 52%,#2fd4c5 96%);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 em{font-style:normal;font-size:.36em;font-weight:600;color:var(--muted);letter-spacing:.02em;display:block;margin-top:14px}
+.lede{max-width:640px;color:var(--muted);font-size:16px;margin:22px 0 0}
+.lede b{color:var(--text);font-weight:600}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
+.hs{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:var(--radius);padding:20px 20px 18px;position:relative;overflow:hidden}
+.hs::after{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:linear-gradient(90deg,var(--blue),transparent)}
+.hs .v{font-size:36px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.hs .v i{font-style:normal;font-size:15px;font-weight:500;color:var(--muted);margin-left:5px}
+.hs .k{font-size:12px;color:var(--dim);letter-spacing:.16em;margin-top:6px}
+@media (max-width:860px){.hero-stats{grid-template-columns:repeat(2,1fr)}}
+
+.scroll-hint{margin-top:46px;color:var(--dim);font-size:12px;letter-spacing:.2em;display:flex;align-items:center;gap:10px}
+.scroll-hint .bar{width:64px;height:1px;background:linear-gradient(90deg,var(--blue),transparent);animation:slide 2.4s ease-in-out infinite}
+@keyframes slide{0%,100%{opacity:.35;transform:translateX(0)}50%{opacity:1;transform:translateX(8px)}}
+
+/* ---------- section ---------- */
+section{padding:72px 0;position:relative}
+.shead{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+.shead h2{font-size:clamp(24px,3.4vw,34px);margin:0;letter-spacing:-.01em}
+.shead .idx{font-size:12px;letter-spacing:.2em;color:var(--dim)}
+.shead .tag{margin-left:auto;font-size:12px;color:var(--muted);border:1px solid var(--line);padding:5px 12px;border-radius:999px}
+.sdesc{color:var(--muted);max-width:720px;font-size:15px;margin:10px 0 34px}
+
+/* ---------- growth (map style) ---------- */
+.mapcard{background:#f6f3ea;border-radius:22px;overflow:hidden;position:relative;box-shadow:0 40px 90px rgba(0,0,0,.5);border:1px solid #e2dbcb}
+.map-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:20px 24px 8px}
+.mh-brand{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:700;letter-spacing:.16em;color:#2b3340}
+.mh-brand svg{width:22px;height:22px;flex:none}
+.mh-date{font-size:12px;letter-spacing:.16em;color:#9a927f;margin-top:12px}
+.mh-title{font-size:19px;font-weight:800;color:#16202e;letter-spacing:-.01em;margin-top:3px;max-width:420px}
+.mh-right{text-align:right;flex:none}
+.mh-km{font-size:38px;font-weight:800;color:#16202e;letter-spacing:-.02em;line-height:1}
+.mh-km small{font-size:13px;font-weight:600;color:#7b7361;margin-left:4px}
+.mh-sub{font-size:11.5px;color:#7b7361;margin-top:7px;letter-spacing:.04em}
+.map-body{position:relative}
+#net{display:block;width:100%;height:auto;aspect-ratio:1000/850}
+.map-legend{position:absolute;left:16px;bottom:14px;background:rgba(255,255,255,.9);border:1px solid #ded6c4;border-radius:10px;padding:9px 11px;display:grid;grid-template-columns:1fr 1fr;gap:2px 14px;font-size:10px;color:#4a4436;line-height:1.7;backdrop-filter:blur(4px);box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.map-legend span{display:inline-flex;align-items:center;white-space:nowrap;transition:opacity .35s}
+.map-legend i{display:inline-block;width:11px;height:2.5px;border-radius:2px;margin-right:5px;flex:none}
+.map-note{position:absolute;right:14px;bottom:16px;font-size:10px;color:#a8a08c}
+.map-foot{display:flex;align-items:center;gap:12px;padding:12px 20px 16px;background:#fbf9f3;border-top:1px solid #e6dfd0;flex-wrap:wrap}
+.btn{appearance:none;border:1px solid #d9d2c2;background:#fff;color:#26303d;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;cursor:pointer;transition:.2s;flex:none;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.btn:hover{background:#fff;border-color:#b9b0a0;transform:translateY(-1px)}
+.btn svg{width:15px;height:15px}
+.btn.ghost{width:36px;height:36px;color:#7b7361}
+.btn.ghost:hover{color:#26303d}
+.btn.play{background:#16202e;color:#fff;border-color:#16202e}
+.btn.play:hover{background:#26313f}
+.slider-wrap{flex:1;min-width:200px;position:relative;padding:8px 0}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:4px;background:linear-gradient(90deg,#2b3340 var(--fill,0%),#e0d8c8 var(--fill,0%)),#e0d8c8;background:linear-gradient(90deg,#2b3340 var(--fill,0%),#e0d8c8 var(--fill,0%)),#e0d8c8;outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#16202e;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:grab}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#16202e;border:3px solid #fff}
+.map-cap{font-size:10.5px;color:#a8a08c;letter-spacing:.06em;min-width:110px;text-align:right}
+.step-no{font-size:11px;color:#9a927f;letter-spacing:.1em;min-width:58px;text-align:right}
+.event-strip{padding:0 22px 18px;background:#fbf9f3}
+.event-txt{font-size:13px;color:#6b6455;border-left:2px solid #c9c0ab;padding-left:12px;min-height:42px}
+.event-txt b{color:#16202e}
+
+@media(max-width:680px){
+  .map-head{padding:14px 16px 4px;gap:10px}
+  .mh-brand{font-size:10.5px;letter-spacing:.05em;gap:6px}
+  .mh-brand .en{display:none}
+  .mh-brand svg{width:17px;height:17px}
+  .mh-date{font-size:10.5px;margin-top:8px}
+  .mh-title{font-size:15px;margin-top:2px}
+  .mh-km{font-size:26px}
+  .mh-km small{font-size:11px}
+  .mh-sub{font-size:10px;margin-top:4px}
+  .map-legend{position:static;margin:6px 12px 12px;grid-template-columns:repeat(3,auto);font-size:9px;gap:0 10px;background:#fbf9f3;border-color:#e8e1d1;box-shadow:none;justify-content:start}
+  .map-legend i{width:8px;height:2px;margin-right:4px}
+  .map-foot{padding:10px 14px 14px;gap:8px}
+  .btn{width:34px;height:34px}
+  .btn.ghost{width:30px;height:30px}
+  .map-cap{display:none}
+  .event-strip{padding:0 16px 14px}
+  .event-txt{font-size:12px}
+}
+/* ---------- chart ---------- */
+.chart-card{background:rgba(13,21,33,.7);border:1px solid var(--line);border-radius:22px;padding:26px 22px 18px}
+#kmchart{width:100%;height:auto;display:block;aspect-ratio:960/380}
+.legend{display:flex;gap:20px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:14px;padding-left:6px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend .sw{width:16px;height:3px;border-radius:2px}
+
+/* ---------- spotlight ---------- */
+.spot{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:stretch}
+@media (max-width:900px){.spot{grid-template-columns:1fr}}
+.spot-card{background:radial-gradient(600px 300px at 80% 0%,rgba(255,90,95,.16),transparent 65%),linear-gradient(180deg,rgba(20,28,42,.9),rgba(11,17,26,.9));border:1px solid var(--line);border-radius:22px;padding:34px 32px}
+.spot-card .lab{font-size:12px;letter-spacing:.2em;color:var(--red)}
+.spot-card .big{font-size:clamp(44px,7vw,72px);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin:18px 0 6px}
+.spot-card .big small{font-size:.28em;font-weight:600;color:var(--muted);margin-left:8px;letter-spacing:0}
+.spot-card p{color:var(--muted);font-size:14px;margin:6px 0 0}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:520px){.stat-grid{grid-template-columns:1fr}}
+.stat{background:rgba(13,21,33,.72);border:1px solid var(--line);border-radius:18px;padding:22px;transition:.3s}
+.stat:hover{border-color:#2b3d54;transform:translateY(-3px)}
+.stat .v{font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.stat .v i{font-style:normal;font-size:13px;font-weight:500;color:var(--muted);margin-left:4px}
+.stat .k{font-size:12px;color:var(--dim);margin-top:4px;letter-spacing:.1em}
+
+/* ---------- building ---------- */
+.build-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:860px){.build-grid{grid-template-columns:1fr}}
+.bcard{border:1px solid var(--line);border-radius:18px;padding:24px;background:rgba(13,21,33,.6);position:relative;overflow:hidden}
+.bcard::before{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--c,var(--blue));opacity:.85}
+.bcard .code{font-size:22px;font-weight:800;letter-spacing:-.01em}
+.bcard .status{display:inline-flex;align-items:center;gap:7px;font-size:11px;letter-spacing:.16em;color:var(--cyan);margin-top:10px}
+.bcard .status::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cyan);animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+.bcard p{font-size:13px;color:var(--muted);margin:12px 0 0}
+
+/* ---------- milestone list ---------- */
+.tl{position:relative;padding-left:8px}
+.tl .items{display:grid;gap:10px}
+.mi{display:grid;grid-template-columns:104px 1fr auto;gap:18px;align-items:center;padding:15px 18px;border:1px solid transparent;border-radius:14px;transition:.25s;background:rgba(255,255,255,.012)}
+.mi:hover{background:rgba(62,166,255,.07);border-color:rgba(62,166,255,.22);transform:translateX(4px)}
+.mi .d{font-size:12px;color:var(--dim);letter-spacing:.06em}
+.mi .t{font-size:14px;color:var(--muted)}
+.mi .t b{color:var(--text);font-weight:600}
+.mi .n{font-size:17px;font-weight:700;color:var(--blue);min-width:88px;text-align:right}
+@media (max-width:640px){.mi{grid-template-columns:1fr auto;gap:6px}
+  .mi .d{grid-column:1/-1}}
+
+/* ---------- footer ---------- */
+footer{padding:56px 0 70px;color:var(--dim);font-size:12.5px;border-top:1px solid rgba(255,255,255,.06);margin-top:40px}
+footer p{margin:6px 0}
+footer a{color:var(--muted);text-decoration:none;border-bottom:1px dotted #33455c}
+footer a:hover{color:var(--blue)}
+.src-note{color:#47576b;margin-top:20px;max-width:760px;line-height:1.8}
+
+/* ---------- reveal ---------- */
+.rev{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.rev.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .rev{opacity:1;transform:none;transition:none}
+  *{animation-duration:.001s!important}
+}
+
+/* mobile tweaks */
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  header.hero{padding:60px 0 30px}
+  section{padding:52px 0}
+  #labels{display:none}
+  .stage-top{padding:16px 18px;gap:14px}
+  .mini-stats{gap:16px}
+  .ms .v{font-size:20px}
+  .stage-foot{padding:14px 18px 16px}
+  .event-strip{padding:0 18px 18px}
+  .mi{padding:12px 12px}
+  .spot-card{padding:26px 22px}
+  .stat{padding:18px}
+  .stat .v{font-size:26px}
+}
+
+/* svg helpers */
+.ln{stroke-linecap:round;stroke-linejoin:round}
+.stn{fill:#0a1018;stroke-width:2.4}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span> 成都地铁 · 线网生长 <small>CDMETRO 2010—2026</small></div>
+    <ul>
+      <li><a href="#growth">线网生长</a></li>
+      <li><a href="#curve">里程曲线</a></li>
+      <li><a href="#ridership">客流</a></li>
+      <li><a href="#building">在建</a></li>
+      <li><a href="#timeline">里程碑</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="kicker">2010.09.27 → 2026.10</span>
+    <h1><span class="num">成都地铁16年</span><em>从 1 条线，到 758 公里</em></h1>
+    <p class="lede">2010年9月27日，1号线一期从升仙湖一路向南开到世纪城，<b>18.5 公里</b>。16年后，这座城市的地下已经铺开 <b>18 条线路、758 公里</b>。这里按真实开通时间，把每条线、每座车站重新“开”了一遍。</p>
+
+    <div class="hero-stats">
+      <div class="hs rev"><div class="v mono"><span data-count="758" data-dec="0">0</span><i>公里</i></div><div class="k">运营里程</div></div>
+      <div class="hs rev"><div class="v mono"><span data-count="18" data-dec="0">0</span><i>条</i></div><div class="k">运营线路</div></div>
+      <div class="hs rev"><div class="v mono"><span data-count="383" data-dec="0">0</span><i>座</i></div><div class="k">车站</div></div>
+      <div class="hs rev"><div class="v mono"><span data-count="650" data-dec="0">0</span><i>万人次/日</i></div><div class="k">日均客运量</div></div>
+    </div>
+
+    <div class="scroll-hint"><span class="bar"></span> 下面这条线，会一节一节长出来</div>
+  </div>
+</header>
+
+<!-- ================= 线网生长 ================= -->
+<section id="growth">
+  <div class="wrap">
+    <div class="shead rev">
+      <span class="idx">01 / NETWORK GROWTH</span>
+      <h2>线网是怎么长成现在这样的</h2>
+      <span class="tag">拖动或自动播放</span>
+    </div>
+    <p class="sdesc rev">原片把每条线按真实走向画在成都地图上。这里照着做：浅色底图、城市水系与环线、官方线路配色，走完 2010 到 2026。</p>
+
+    <div class="mapcard rev">
+      <div class="map-head">
+        <div>
+          <div class="mh-brand">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M4 22c6-2 8-8 12-10s8 2 12-4" stroke="#1b6fb5" stroke-width="3.4" stroke-linecap="round"/><path d="M6 27c7-2 9-9 13-11s7 1 11-3" stroke="#2fa3d4" stroke-width="2.2" stroke-linecap="round"/></svg>
+            成都地铁<span class="en"> · CHENGDU METRO</span>
+          </div>
+          <div class="mh-date mono" id="stageDate">2010.09.27</div>
+          <div class="mh-title" id="stageTitle">1号线一期开通</div>
+        </div>
+        <div class="mh-right">
+          <div class="mh-km mono"><span id="mKm">18.5</span><small>km</small></div>
+          <div class="mh-sub"><span class="mono" id="mLines">1</span> 条线路 · <span class="mono" id="mStn">—</span> 座车站</div>
+        </div>
+      </div>
+
+      <div class="map-body">
+        <svg id="net" viewBox="0 0 1000 850" preserveAspectRatio="xMidYMid meet" aria-label="成都地铁线网按真实走向生长">
+          <defs>
+            <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f7f4ec"/>
+              <stop offset="100%" stop-color="#efeade"/>
+            </linearGradient>
+            <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="3"/>
+            </filter>
+          </defs>
+
+          <!-- 底图 -->
+          <rect x="0" y="0" width="1000" height="850" fill="url(#paper)"/>
+
+          <!-- 市域边界 -->
+          <path d="M 96 132 L 250 76 L 420 54 L 600 66 L 760 110 L 906 196 L 926 340 L 906 520 L 928 660 L 800 790 L 620 836 L 400 842 L 210 806 L 96 680 L 62 470 L 74 280 Z"
+                fill="#f1ecdf" stroke="#d6ccb6" stroke-width="1.4" opacity=".9"/>
+          <!-- 城区色块 -->
+          <g fill="#e9e3d4" opacity=".85">
+            <path d="M120 120 L360 96 L430 210 L300 300 L120 260 Z"/>
+            <path d="M600 120 L860 150 L880 330 L700 360 L620 250 Z"/>
+            <path d="M130 400 L300 380 L340 560 L200 640 L120 540 Z"/>
+            <path d="M560 400 L760 390 L820 520 L700 640 L600 560 Z"/>
+            <path d="M300 620 L560 600 L640 760 L380 800 L280 720 Z"/>
+          </g>
+
+          <!-- 公园绿地 -->
+          <g fill="#dfe8d6" opacity=".9">
+            <ellipse cx="430" cy="352" rx="38" ry="26"/>
+            <ellipse cx="330" cy="430" rx="30" ry="20"/>
+            <ellipse cx="742" cy="238" rx="44" ry="30"/>
+            <ellipse cx="404" cy="660" rx="34" ry="22"/>
+          </g>
+
+          <!-- 街道网格 -->
+          <g stroke="#e9e2d2" stroke-width=".9" fill="none" opacity=".55">
+            <path d="M 26 24 L 30 836"/>
+            <path d="M 98 24 L 109 836"/>
+            <path d="M 170 24 L 175 836"/>
+            <path d="M 214 24 L 222 836"/>
+            <path d="M 286 24 L 299 836"/>
+            <path d="M 318 24 L 305 836"/>
+            <path d="M 390 24 L 398 836"/>
+            <path d="M 434 24 L 450 836"/>
+            <path d="M 486 24 L 473 836"/>
+            <path d="M 512 24 L 516 836"/>
+            <path d="M 550 24 L 535 836"/>
+            <path d="M 576 24 L 586 836"/>
+            <path d="M 648 24 L 668 836"/>
+            <path d="M 708 24 L 686 836"/>
+            <path d="M 760 24 L 761 836"/>
+            <path d="M 804 24 L 821 836"/>
+            <path d="M 864 24 L 879 836"/>
+            <path d="M 924 24 L 910 836"/>
+            <path d="M 16 34 L 984 14"/>
+            <path d="M 16 90 L 984 74"/>
+            <path d="M 16 116 L 984 98"/>
+            <path d="M 16 150 L 984 145"/>
+            <path d="M 16 206 L 984 187"/>
+            <path d="M 16 254 L 984 254"/>
+            <path d="M 16 302 L 984 319"/>
+            <path d="M 16 336 L 984 349"/>
+            <path d="M 16 370 L 984 390"/>
+            <path d="M 16 410 L 984 421"/>
+            <path d="M 16 436 L 984 421"/>
+            <path d="M 16 484 L 984 481"/>
+            <path d="M 16 532 L 984 547"/>
+            <path d="M 16 558 L 984 554"/>
+            <path d="M 16 598 L 984 592"/>
+            <path d="M 16 654 L 984 652"/>
+            <path d="M 16 680 L 984 664"/>
+            <path d="M 16 736 L 984 722"/>
+            <path d="M 16 784 L 984 770"/>
+            <path d="M 16 824 L 984 828"/>
+          </g>
+          <!-- 环线道路 -->
+          <g stroke="#d8cfbc" stroke-width="2.4" fill="none" opacity=".9">
+            <path d="M472 196 C 660 196 700 250 700 372 C 700 480 650 526 500 526 C 350 526 258 480 258 372 C 258 262 330 196 472 196 Z"/>
+            <path d="M472 108 C 700 108 800 190 800 380 C 800 540 700 640 480 640 C 260 640 152 540 152 380 C 152 200 250 108 472 108 Z"/>
+          </g>
+
+          <!-- 主干道 -->
+          <g stroke="#e0d8c6" stroke-width="1.6" fill="none" opacity=".85">
+            <path d="M60 300 C 240 292 360 300 500 300 C 640 300 780 292 940 300"/>
+            <path d="M80 470 C 250 462 360 466 500 470 C 650 474 800 482 930 490"/>
+            <path d="M300 40 C 320 180 340 320 380 460 C 420 600 470 720 520 830"/>
+            <path d="M640 40 C 650 180 660 320 660 460 C 660 600 640 720 620 830"/>
+          </g>
+
+          <!-- 河流 -->
+          <g fill="none" stroke="#b9cfdb" stroke-width="7" opacity=".7">
+            <path d="M330 30 C 370 170 430 290 480 400 C 522 500 542 610 600 700 C 640 762 656 810 664 850"/>
+          </g>
+          <g fill="none" stroke="#c6d9e3" stroke-width="3.4" opacity=".7">
+            <path d="M430 30 C 452 170 486 300 508 400"/>
+          </g>
+
+          <g id="lines"></g>
+          <g id="stationLabels" font-size="11" fill="#5d5747" font-family="inherit"></g>
+          <g id="labels" font-size="11.5" fill="#8c8571" font-family="inherit" letter-spacing="1"></g>
+
+        </svg>
+        <div class="map-legend" id="mapLegend"></div>
+      </div>
+
+      <div class="map-foot">
+        <button class="btn play" id="play" aria-label="播放">
+          <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <button class="btn ghost" id="prev" aria-label="上一步"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zM9.5 12l8.5 6V6z"/></svg></button>
+        <button class="btn ghost" id="next" aria-label="下一步"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2v12h-2zM14.5 12l-8.5 6V6z"/></svg></button>
+        <div class="slider-wrap">
+          <input type="range" id="scrub" min="0" max="14" value="0" step="1" aria-label="时间轴">
+        </div>
+        <div class="step-no mono" id="stepNo">01 / 15</div>
+        <div class="map-cap mono" id="fitNote">1 条线 / 18.5 km</div>
+      </div>
+
+      <div class="event-strip"><div class="event-txt" id="eventTxt"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 里程曲线 ================= -->
+<section id="curve">
+  <div class="wrap">
+    <div class="shead rev">
+      <span class="idx">02 / GROWTH CURVE</span>
+      <h2>16年，里程涨了 41 倍</h2>
+      <span class="tag">2010 — 2026</span>
+    </div>
+    <p class="sdesc rev">前六年只铺了 160 公里，真正的爆发在 2020 年 12 月 18 日：一天之内五条线一起开门，里程一次性从 442 冲到 556 公里。此后的 <b>2021、2022 两年没有新线开通</b>，曲线在 556 公里上平了两年，直到 2023 年 11 月 19 号线二期才重新往上走。</p>
+    <div class="chart-card rev">
+      <svg id="kmchart" viewBox="0 0 960 380" preserveAspectRatio="xMidYMid meet" aria-label="成都地铁运营里程增长曲线"></svg>
+      <div class="legend">
+        <span><i class="sw" style="background:linear-gradient(90deg,#3ea6ff,#2fd4c5)"></i>累计运营里程（公里）</span>
+        <span><i class="sw" style="background:#f2b53c"></i>单次开通节点</span>
+        <span><i class="sw" style="background:#ff5a5f"></i>2020.12.18 五线齐发</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 客流 ================= -->
+<section id="ridership">
+  <div class="wrap">
+    <div class="shead rev">
+      <span class="idx">03 / RIDERSHIP</span>
+      <h2>线网铺开之后，人才真正涌进来</h2>
+      <span class="tag">2025 — 2026</span>
+    </div>
+    <p class="sdesc rev">2025 年全年 22.56 亿人次，最后一天冲到 1003 万人次；到 2026 年 10 月，累计客运量越过 180 亿。</p>
+
+    <div class="spot">
+      <div class="spot-card rev">
+        <div class="lab">2025.12.31 · 单日峰值</div>
+        <div class="big mono"><span data-count="1003.09" data-dec="2">0</span><small>万人次</small></div>
+        <p>跨年夜，成都地铁第一次站上单日千万人次的台阶。</p>
+      </div>
+      <div class="stat-grid">
+        <div class="stat rev"><div class="v mono"><span data-count="650" data-dec="0">0</span><i>万人次/日</i></div><div class="k">日均客运量</div></div>
+        <div class="stat rev"><div class="v mono"><span data-count="22.56" data-dec="2">0</span><i>亿人次</i></div><div class="k">2025 年全年</div></div>
+        <div class="stat rev"><div class="v mono"><span data-count="180" data-dec="0">0</span><i>亿人次</i></div><div class="k">累计 · 截至 2026.10</div></div>
+        <div class="stat rev"><div class="v mono"><span data-count="758" data-dec="0">0</span><i>公里</i></div><div class="k">运营里程</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 在建 ================= -->
+<section id="building">
+  <div class="wrap">
+    <div class="shead rev">
+      <span class="idx">04 / UNDER CONSTRUCTION</span>
+      <h2>这张网还在往外长</h2>
+      <span class="tag">在建线路</span>
+    </div>
+    <p class="sdesc rev">片尾出现的三条在建线，指向的不是市中心，而是都市圈：德阳、眉山、天府机场。</p>
+    <div class="build-grid">
+      <div class="bcard rev" style="--c:#0f6b6b">
+        <div class="code">18 号线三期</div>
+        <div class="status">在建</div>
+        <p>继续加密南北向走廊，把主城与天府国际机场之间拉成一条更顺的直线。</p>
+      </div>
+      <div class="bcard rev" style="--c:#6fbf73">
+        <div class="code">S11 成德线</div>
+        <div class="status">在建</div>
+        <p>成都—德阳，市域铁路。跨出行政边界之后，“地铁”开始变成“轨道上的成都平原”。</p>
+      </div>
+      <div class="bcard rev" style="--c:#8b5cae">
+        <div class="code">S5 成眉线</div>
+        <div class="status">在建</div>
+        <p>成都—眉山，一条南向的市域线，和已经通车的资阳线一起把都市圈补成半环。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 里程碑 ================= -->
+<section id="timeline">
+  <div class="wrap">
+    <div class="shead rev">
+      <span class="idx">05 / MILESTONES</span>
+      <h2>15 个把里程改写的日子</h2>
+      <span class="tag">点击查看动画</span>
+    </div>
+    <p class="sdesc rev">数字都来自视频画面。点任意一行，上面的线网会回到那一天。</p>
+    <div class="tl rev"><div class="items" id="milestones"></div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b style="color:var(--muted)">成都地铁16年 · 线网生长全记录</b>　一个基于抖音视频《刻度》的数据可视化复刻。</p>
+    <p>原视频：<a href="https://v.douyin.com/THbBlZ_4pL8/" target="_blank" rel="noopener">v.douyin.com/THbBlZ_4pL8</a>　·　开源仓库：<a href="https://github.com/dujeongil-galaxy/chengdu-metro-16-years" target="_blank" rel="noopener">github.com/dujeongil-galaxy/chengdu-metro-16-years</a></p>
+    <p class="src-note">说明：里程、线路数、车站数与客流数据均取自视频画面中的字幕与图表（2010.09.27 至 2026.10.30 共 15 个节点），用于可视化复现；线网图为示意结构，不代表真实地理走向与精确比例。部分同一天内多次开通的节点（如 2020.12.18 五线齐发）在动画中拆分为连续几步。</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+
+/* ============ 数据：来自视频画面的 15 个节点 ============ */
+const EVENTS = [
+ {date:"2010.09.27", km:18.5,  lines:1,  stn:null, title:"1号线一期开通", desc:"升仙湖 → 世纪城，全长 <b>18.5 公里</b>。成都第一次有了地铁。"},
+ {date:"2013.06.08", km:49.7,  lines:2,  stn:41,  title:"2号线接入", desc:"两条线、<b>49.7 公里</b>、41 座车站。城市第一次有了“换乘”这件事。"},
+ {date:"2016.07.31", km:101.4, lines:4,  stn:75,  title:"3、4号线开通", desc:"里程破百：<b>101.4 公里</b>，4 条线、75 站。十字骨架成形。"},
+ {date:"2017.12.06", km:161.8, lines:6,  stn:112, title:"7号线成环 + 10号线", desc:"第一条环线合龙，<b>161.8 公里</b>、6 条线。"},
+ {date:"2018.12.26", km:217.8, lines:6,  stn:150, title:"3号线二三期、1号线三期", desc:"车站数冲到 <b>150 座</b>，南北两端都被拉长。"},
+ {date:"2019.12.27", km:275.2, lines:8,  stn:196, title:"5号线一二期开通", desc:"<b>275.2 公里</b>、8 条线。单线网开始吃下更大客流。"},
+ {date:"2019.12.27", km:341.2, lines:8,  stn:235, title:"同一天，继续扩容", desc:"里程落在 <b>341.2 公里</b>、235 站，环线与放射线互相咬合。"},
+ {date:"2020.12.18", km:442.2, lines:10, stn:273, title:"6号线、8号线开通", desc:"两条长线同时落地，<b>442.2 公里</b>。"},
+ {date:"2020.12.18", km:510.0, lines:12, stn:300, title:"同一天，突破 500 公里", desc:"<b>510.0 公里</b>、12 条线——一天里连续上台阶。"},
+ {date:"2020.12.18", km:556.3, lines:14, stn:315, title:"五线齐发，一天 +114 公里", desc:"6、8、9、17、18 号线同日开门，<b>556.3 公里</b>、14 条线、315 站。这是16年里最陡的一天。"},
+ {date:"2023.11.28", km:598.7, lines:14, stn:323, title:"19号线二期开通", desc:"里程推到 <b>598.7 公里</b>，双机场之间的通道被补上。"},
+ {date:"2024.09.29", km:637.4, lines:15, stn:329, title:"资阳线开通", desc:"地铁第一次驶出成都，<b>637.4 公里</b>、15 条线、329 站。"},
+ {date:"2025.09.17", km:674.0, lines:16, stn:356, title:"10号线三期开通", desc:"<b>674.0 公里</b>、16 条线、356 站。"},
+ {date:"2025.12.16", km:735.6, lines:18, stn:383, title:"30号线一期开通", desc:"<b>735.6 公里</b>、18 条线、383 站。线网规模基本定型。"},
+ {date:"2026.10.30", km:758.0, lines:18, stn:383, title:"758 公里", desc:"最终画面：<b>758 公里</b>、18 条线。日均约 650 万人次，累计客运量 180 亿。"}
+];
+
+/* ============ 线网：真实走向近似 + 官方标识色 ============ */
+const LINES = [
+ {n:"1号线",  c:"#0F0F96", idx:0,  d:"M 452 78 C 452 150 470 200 470 250 L 470 332 C 470 392 458 442 460 472 C 464 524 480 604 492 700 L 500 736"},
+ {n:"2号线",  c:"#FE633D", idx:1,  d:"M 132 152 C 240 200 340 250 470 300 C 570 336 662 330 762 330 L 838 336"},
+ {n:"3号线",  c:"#D60F6B", idx:2,  d:"M 292 706 C 340 640 390 540 440 442 C 462 398 470 360 508 320 C 560 268 640 190 706 128"},
+ {n:"4号线",  c:"#1CAD64", idx:2,  d:"M 96 372 C 220 366 340 358 470 356 C 590 356 700 368 800 380 L 866 384"},
+ {n:"5号线",  c:"#A03F92", idx:5,  d:"M 330 104 C 348 170 392 260 426 320 C 436 372 440 430 444 500 C 452 580 462 660 470 716"},
+ {n:"6号线",  c:"#BE7331", idx:8,  d:"M 168 246 C 250 280 340 312 424 330 C 500 346 560 340 610 366 C 648 392 652 470 626 540 C 606 594 570 660 540 706"},
+ {n:"7号线",  c:"#55C4D6", idx:3,  d:"M 470 238 L 640 238 Q 704 238 704 300 L 704 466 Q 704 520 646 520 L 400 520 Q 342 520 342 466 L 342 300 Q 342 238 400 238 Z"},
+ {n:"8号线",  c:"#A6C215", idx:8,  d:"M 660 176 C 610 240 560 320 500 420 C 470 466 434 504 404 534"},
+ {n:"9号线",  c:"#F1AD17", idx:8,  d:"M 226 448 C 320 468 400 486 470 500 C 520 512 556 526 586 546"},
+ {n:"10号线", c:"#0069C0", idx:3,  d:"M 452 430 C 402 500 350 566 300 620 C 278 642 262 660 248 676"},
+ {n:"17号线", c:"#43B88A", idx:8,  d:"M 168 466 C 258 476 340 486 404 500"},
+ {n:"18号线", c:"#0F5F5C", idx:8,  d:"M 458 472 C 468 530 486 600 506 668 C 522 716 546 762 566 798"},
+ {n:"19号线", c:"#7B7FD1", idx:10, d:"M 246 540 C 340 580 430 620 512 660 C 552 680 580 720 594 762"},
+ {n:"27号线", c:"#00A3E0", idx:12, d:"M 396 196 C 456 168 520 168 596 184"},
+ {n:"30号线", c:"#F67599", idx:13, d:"M 272 664 C 380 654 480 640 580 624 C 640 616 700 610 742 606"},
+ {n:"资阳线", c:"#9A9A9A", idx:11, d:"M 566 798 C 660 812 760 828 872 838"},
+ {n:"蓉2有轨", c:"#7FB539", idx:4, d:"M 166 300 C 210 316 250 330 292 342"}
+];
+
+/* 地名 */
+const LABELS = [
+ {x:452,y:318,t:"天府广场",major:true},
+ {x:536,y:306,t:"春熙路"},
+ {x:652,y:318,t:"成都东站"},
+ {x:214,y:700,t:"双流机场"},
+ {x:606,y:762,t:"天府机场"},
+ {x:880,y:340,t:"龙泉驿"},
+ {x:104,y:140,t:"郫都"},
+ {x:74,y:392,t:"温江"},
+ {x:470,y:714,t:"科学城"},
+ {x:900,y:826,t:"资阳"}
+];
+
+/* 主要车站名（沿线标注） */
+const STN_NAMES = [
+ {x:436,y:462,t:"火车南站"},
+ {x:300,y:326,t:"中医大省医院"},
+ {x:648,y:230,t:"北湖"},
+ {x:516,y:590,t:"世纪城"},
+ {x:150,y:142,t:"犀浦"},
+ {x:318,y:236,t:"茶店子"},
+ {x:470,y:392,t:"骡马市"},
+ {x:596,y:340,t:"建设路"},
+ {x:556,y:540,t:"金融城"},
+ {x:288,y:600,t:"双流机场T2"}
+];
+
+/* ============ 工具 ============ */
+const $ = s => document.querySelector(s);
+const svgNS = "http://www.w3.org/2000/svg";
+const el = (tag,attrs) => {const n=document.createElementNS(svgNS,tag);for(const k in attrs)n.setAttribute(k,attrs[k]);return n;};
+const fmt = (v,d) => d===0 ? Math.round(v).toString() : v.toFixed(d);
+const easeOut = t => 1-Math.pow(1-t,3);
+
+/* 数字补间 */
+function tweenText(node, to, dec, dur=520){
+  const from = parseFloat((node.textContent||"0").replace(/,/g,"")) || 0;
+  const t0 = performance.now();
+  cancelAnimationFrame(node._raf);
+  const step = now => {
+    const p = Math.min(1,(now-t0)/dur), v = from+(to-from)*easeOut(p);
+    node.textContent = fmt(v,dec);
+    if(p<1) node._raf = requestAnimationFrame(step);
+  };
+  node._raf = requestAnimationFrame(step);
+}
+
+/* ============ 渲染线网 ============ */
+const linesG = $("#lines"), labelsG = $("#labels"), stnG = $("#stationLabels");
+LINES.forEach((L,i)=>{
+  const g = el("g",{"data-open":L.idx,"data-line":L.n});
+  const halo = el("path",{d:L.d,class:"ln",fill:"none",stroke:"#ffffff","stroke-width":9.5,"stroke-opacity":.9,"pathLength":100,"stroke-dasharray":100,"stroke-dashoffset":100});
+  const p = el("path",{d:L.d,class:"ln",fill:"none",stroke:L.c,"stroke-width":4,"pathLength":100,"stroke-dasharray":100,"stroke-dashoffset":100});
+  p.style.transition = "stroke-dashoffset 1.2s cubic-bezier(.3,.7,.2,1) " + (i*0.06) + "s, opacity .3s";
+  halo.style.transition = p.style.transition;
+  g.appendChild(halo); g.appendChild(p);
+  linesG.appendChild(g);
+
+  // 车站
+  const layer = el("g",{class:"dotlayer"});
+  const total = p.getTotalLength();
+  for(let pos = 8; pos < total-8; pos += 30){
+    const pt = p.getPointAtLength(pos);
+    layer.appendChild(el("circle",{cx:pt.x.toFixed(1),cy:pt.y.toFixed(1),r:3.1,fill:"#ffffff",stroke:L.c,"stroke-width":1.5}));
+  }
+  layer.style.opacity = 0;
+  layer.style.transition = "opacity .45s ease " + (i*0.06) + "s";
+  g.appendChild(layer);
+
+  // 两端终点站
+  const caps = el("g",{class:"caplayer",opacity:0});
+  [p.getPointAtLength(0), p.getPointAtLength(total)].forEach(pt=>{
+    caps.appendChild(el("circle",{cx:pt.x.toFixed(1),cy:pt.y.toFixed(1),r:4.8,fill:L.c,stroke:"#ffffff","stroke-width":2.2}));
+  });
+  caps.style.transition = "opacity .55s ease " + (i*0.06) + "s";
+  g.appendChild(caps);
+});
+
+LABELS.forEach(L=>{
+  const t = el("text",{x:L.x,y:L.y,"text-anchor":"middle",fill:L.major?"#2f3542":"#8c8571","font-size":L.major?13:11.5,"font-weight":L.major?700:400,
+    "paint-order":"stroke","stroke":"#f6f3ea","stroke-width":3.2,"stroke-linejoin":"round"});
+  t.textContent = L.t;
+  labelsG.appendChild(t);
+  if(L.major){
+    labelsG.appendChild(el("circle",{cx:L.x,cy:L.y+7,r:3.4,fill:"#ffffff",stroke:"#2f3542","stroke-width":1.8}));
+  }
+});
+
+STN_NAMES.forEach(S=>{
+  const t = el("text",{x:S.x,y:S.y,"text-anchor":"middle",fill:"#7a7360","font-size":9.5,
+    "paint-order":"stroke","stroke":"#f6f3ea","stroke-width":2.6});
+  t.textContent = S.t;
+  stnG.appendChild(t);
+});
+
+/* 图例：官方配色 */
+const order = ["1号线","2号线","3号线","4号线","5号线","6号线","7号线","8号线","9号线","10号线","17号线","18号线","19号线","27号线","30号线","资阳线","蓉2有轨"];
+const legendBox = $("#mapLegend");
+order.forEach(name=>{
+  const L = LINES.find(x=>x.n===name); if(!L) return;
+  const sp = document.createElement("span");
+  sp.dataset.line = name;
+  sp.innerHTML = '<i style="background:'+L.c+'"></i>'+name;
+  sp.style.opacity = .3;
+  legendBox.appendChild(sp);
+});
+
+/* ============ 状态机 ============ */
+let step = 0, playing = false, timer = null;
+const scrub = $("#scrub");
+scrub.max = EVENTS.length-1;
+
+function applyStep(i, animate=true){
+  step = i;
+  const E = EVENTS[i];
+
+  $("#stageDate").textContent = E.date;
+  $("#stageTitle").textContent = E.title;
+  $("#stepNo").textContent = String(i+1).padStart(2,"0") + " / " + String(EVENTS.length).padStart(2,"0");
+  const box = $("#eventTxt");
+  box.style.opacity = 0;
+  setTimeout(()=>{ box.innerHTML = "<b>"+E.title+"</b> · "+E.desc; box.style.opacity = 1; }, animate?120:0);
+  box.style.transition = "opacity .35s";
+
+  $("#mKm").textContent = E.km.toFixed(1);
+  tweenText($("#mLines"), E.lines, 0, 400);
+  const stnEl = $("#mStn");
+  if(E.stn===null){ stnEl.textContent = "—"; }
+  else { tweenText(stnEl, E.stn, 0, 400); }
+
+  [...linesG.children].forEach((g,k)=>{
+    const open = parseInt(g.dataset.open,10) <= i;
+    g.querySelectorAll("path").forEach(p=>{ p.style.strokeDashoffset = open ? 0 : 100; p.style.opacity = open ? 1 : 0; });
+    const dots = g.querySelector(".dotlayer");
+    if(dots) dots.style.opacity = open ? 1 : 0;
+    const caps = g.querySelector(".caplayer");
+    if(caps) caps.style.opacity = open ? 1 : 0;
+  });
+
+  scrub.value = i;
+  scrub.style.setProperty("--fill", (i/(EVENTS.length-1)*100) + "%");
+  $("#fitNote").textContent = EVENTS[i].lines + " 条线 / " + EVENTS[i].km.toFixed(1) + " km";
+  document.querySelectorAll("#mapLegend span").forEach(sp=>{
+    const L = LINES.find(x=>x.n===sp.dataset.line);
+    sp.style.opacity = (L && L.idx<=i) ? 1 : .28;
+  });
+
+  document.querySelectorAll("#milestones .mi").forEach((n,k)=>n.classList.toggle("on",k===i));
+}
+function next(){ if(step < EVENTS.length-1) applyStep(step+1); else { stop(); } }
+function start(){
+  if(step >= EVENTS.length-1) applyStep(0,false);
+  playing = true; syncPlayIcon(); applyStep(step+1);
+  timer = setInterval(()=>{
+    if(step >= EVENTS.length-1){ stop(); return; }
+    applyStep(step+1);
+  }, 1900);
+}
+function stop(){ playing=false; clearInterval(timer); syncPlayIcon(); }
+function syncPlayIcon(){
+  $("#playIcon").innerHTML = playing
+    ? '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>'
+    : '<path d="M8 5v14l11-7z"/>';
+}
+$("#play").addEventListener("click", ()=> playing ? stop() : start());
+$("#next").addEventListener("click", ()=>{ stop(); if(step<EVENTS.length-1) applyStep(step+1); });
+$("#prev").addEventListener("click", ()=>{ stop(); if(step>0) applyStep(step-1); });
+scrub.addEventListener("input", e=>{ stop(); applyStep(parseInt(e.target.value,10)); });
+document.addEventListener("keydown", e=>{
+  if(e.key==="ArrowRight"){ stop(); if(step<EVENTS.length-1) applyStep(step+1); }
+  if(e.key==="ArrowLeft"){ stop(); if(step>0) applyStep(step-1); }
+});
+
+/* ============ 里程碑列表 ============ */
+const msBox = $("#milestones");
+EVENTS.forEach((E,i)=>{
+  const row = document.createElement("div");
+  row.className = "mi";
+  row.innerHTML = '<div class="d mono">'+E.date+'</div>'+
+    '<div class="t"><b>'+E.title+'</b>　'+ (E.stn? E.stn+" 座车站" : "1 条线起步") +'</div>'+
+    '<div class="n mono">'+E.km.toFixed(1)+' km</div>';
+  row.addEventListener("click", ()=>{
+    stop();
+    document.getElementById("growth").scrollIntoView({behavior:"smooth",block:"start"});
+    setTimeout(()=>applyStep(i), 420);
+  });
+  msBox.appendChild(row);
+});
+document.head.insertAdjacentHTML("beforeend","<style>#milestones .mi.on{background:rgba(62,166,255,.10);border-color:rgba(62,166,255,.34)}</style>");
+
+/* ============ 里程曲线 ============ */
+(function chart(){
+  const svg = $("#kmchart");
+  const W=960,H=380, padL=54, padR=30, padT=28, padB=52;
+  const x0 = new Date(2010,8,27).getTime(), x1 = new Date(2026,9,30).getTime();
+  const maxY = 800;
+  const X = t => padL + (t-x0)/(x1-x0)*(W-padL-padR);
+  const Y = v => H-padB - v/maxY*(H-padB-padT);
+
+  // grid
+  for(let v=0; v<=800; v+=200){
+    svg.appendChild(el("line",{x1:padL,x2:W-padR,y1:Y(v),y2:Y(v),stroke:"rgba(255,255,255,.07)","stroke-width":1}));
+    const t=el("text",{x:padL-10,y:Y(v)+4,"text-anchor":"end",fill:"#4a5b70","font-size":11});
+    t.textContent=v; svg.appendChild(t);
+  }
+  // x labels
+  for(let yr=2010; yr<=2026; yr+=2){
+    const x = X(new Date(yr,0,1).getTime());
+    svg.appendChild(el("line",{x1:x,x2:x,y1:H-padB,y2:H-padB+6,stroke:"rgba(255,255,255,.12)"}));
+    const t=el("text",{x:x,y:H-padB+22,"text-anchor":"middle",fill:"#4a5b70","font-size":11});
+    t.textContent=yr; svg.appendChild(t);
+  }
+
+  const pts = EVENTS.map(E=>{
+    const [y,m,d] = E.date.split(".").map(Number);
+    return {x:X(new Date(y,m-1,d).getTime()), y:Y(E.km), v:E.km, date:E.date};
+  });
+
+  // smooth path (monotone-ish via simple bezier)
+  let d = "M "+pts[0].x+" "+pts[0].y;
+  for(let i=1;i<pts.length;i++){
+    const p=pts[i-1], c=pts[i], mx=(p.x+c.x)/2;
+    d += " C "+mx+" "+p.y+" "+mx+" "+c.y+" "+c.x+" "+c.y;
+  }
+  const area = el("path",{d:d+" L "+pts[pts.length-1].x+" "+(H-padB)+" L "+pts[0].x+" "+(H-padB)+" Z",
+    fill:"url(#areaGrad)","opacity":0});
+  const grad = el("linearGradient",{id:"areaGrad",x1:"0",y1:"0",x2:"0",y2:"1"});
+  grad.appendChild(el("stop",{offset:"0%","stop-color":"#3ea6ff","stop-opacity":".22"}));
+  grad.appendChild(el("stop",{offset:"100%","stop-color":"#3ea6ff","stop-opacity":"0"}));
+  svg.querySelector("defs") || svg.appendChild(el("defs",{}));
+  svg.querySelector("defs").appendChild(grad);
+
+  const curve = el("path",{d:d,fill:"none",stroke:"url(#strokeGrad)","stroke-width":3.4,class:"ln","pathLength":100,"stroke-dasharray":100,"stroke-dashoffset":100});
+  const g2 = el("linearGradient",{id:"strokeGrad",x1:"0",y1:"0",x2:"1",y2:"0"});
+  g2.appendChild(el("stop",{offset:"0%","stop-color":"#3ea6ff"}));
+  g2.appendChild(el("stop",{offset:"100%","stop-color":"#2fd4c5"}));
+  svg.querySelector("defs").appendChild(g2);
+  svg.appendChild(area); svg.appendChild(curve);
+
+  // points
+  pts.forEach((p,i)=>{
+    const c = el("circle",{cx:p.x,cy:p.y,r:4.2,fill:i===9?"#ff5a5f":"#f2b53c",opacity:0});
+    c.style.transition="opacity .4s "+(i*0.05)+"s";
+    c.dataset.i=i; c.style.cursor="pointer";
+    svg.appendChild(c);
+    // show value label for key milestones
+    if([0,2,5,9,12,14].includes(i)){
+      const t = el("text",{x:p.x+(i===0?8:-8),y:p.y-12,"text-anchor":i===0?"start":"end",fill:"#c8d6e5","font-size":11,"opacity":0});
+      t.textContent = p.v.toFixed(1)+" km";
+      t.dataset.i=i; t.style.transition="opacity .4s "+(i*0.05)+"s";
+      svg.appendChild(t);
+    }
+    c.addEventListener("mouseenter",()=>{ c.setAttribute("r",6.6); });
+    c.addEventListener("mouseleave",()=>{ c.setAttribute("r",4.2); });
+  });
+
+  // 五线齐发 annotation
+  const idxFive = 9;
+  const a = el("text",{x:pts[idxFive].x-6,y:Y(556.3)-26,"text-anchor":"end",fill:"#ff8a8d","font-size":11});
+  a.textContent="2020.12.18 五线齐发"; a.style.opacity=0; a.dataset.i="anno";
+  svg.appendChild(a);
+
+  // reveal on scroll
+  const io = new IntersectionObserver(es=>{
+    es.forEach(e=>{
+      if(e.isIntersecting){
+        curve.style.transition="stroke-dashoffset 1.9s cubic-bezier(.25,.7,.2,1)";
+        curve.style.strokeDashoffset = 0;
+        area.style.transition = "opacity 1.4s .4s"; area.style.opacity = 1;
+        svg.querySelectorAll("circle,text[data-i]").forEach(n=>n.style.opacity=1);
+        a.style.opacity = 1;
+        io.disconnect();
+      }
+    });
+  },{threshold:.35});
+  io.observe(svg);
+})();
+
+/* ============ 数字滚动 & 渐显 ============ */
+const countIO = new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(!e.isIntersecting) return;
+    const node = e.target;
+    tweenText(node, parseFloat(node.dataset.count), parseInt(node.dataset.dec||"0",10), 1100);
+    countIO.unobserve(node);
+  });
+},{threshold:.5});
+document.querySelectorAll("[data-count]").forEach(n=>countIO.observe(n));
+
+const revIO = new IntersectionObserver(es=>{
+  es.forEach((e,k)=>{
+    if(e.isIntersecting){ setTimeout(()=>e.target.classList.add("in"), (k%6)*60); revIO.unobserve(e.target); }
+  });
+},{threshold:.12,rootMargin:"0px 0px -8% 0px"});
+document.querySelectorAll(".rev").forEach(n=>revIO.observe(n));
+
+/* ============ 初始化 ============ */
+applyStep(0,false);
+})();
+</script>
+</body>
+</html>
 
