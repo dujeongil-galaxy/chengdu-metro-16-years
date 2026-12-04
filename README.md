@@ -58,3 +58,7 @@ python3 -m http.server 8000
 抖音《刻度》：[v.douyin.com/THbBlZ_4pL8](https://v.douyin.com/THbBlZ_4pL8/)
 
 数据复刻与可视化实现：本项目作者。仅作学习与展示用途。
+
+## 变更记录
+
+- 2026-12-04：首页友情链接「哈韩的一个理由」指向的仓库由 `a-reason-for-korea` 改名 `why-i-like-korea`，旧 Pages 路径 404，链接同步改新域名。仅改 `index.html` 一处 href。
