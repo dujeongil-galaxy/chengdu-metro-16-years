@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="alternate" hreflang="zh-Hans" href="https://dujeongil-galaxy.github.io/chengdu-metro-16-years/">
+<link rel="alternate" hreflang="en" href="https://dujeongil-galaxy.github.io/chengdu-metro-16-years/en/">
+<link rel="alternate" hreflang="ja" href="https://dujeongil-galaxy.github.io/chengdu-metro-16-years/ja/">
+<link rel="alternate" hreflang="ko" href="https://dujeongil-galaxy.github.io/chengdu-metro-16-years/ko/">
+<link rel="alternate" hreflang="x-default" href="https://dujeongil-galaxy.github.io/chengdu-metro-16-years/">
 <title>成都地铁16年 · 从1条线到758公里 | 线网生长全记录</title>
 <meta name="description" content="按真实开通时间复刻成都地铁16年线网生长：2010年1号线18.5公里，到2026年18条线路758公里、日均650万人次。含动态生长线网图与客流数据。">
 <meta property="og:title" content="成都地铁16年 · 从1条线到758公里">
@@ -223,6 +228,13 @@ footer a:hover{color:var(--blue)}
 /* svg helpers */
 .ln{stroke-linecap:round;stroke-linejoin:round}
 .stn{fill:#0a1018;stroke-width:2.4}
+  /* i18n-bar: 四语切换 + 源码入口（注入生成器管理，勿手改） */
+  .i18n-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif}
+  .i18n-bar a{display:inline-block;padding:4px 9px;border:1px solid var(--line,#1b2737);border-radius:999px;background:var(--panel,#0d1521);color:var(--muted,#8b9bb0);font-size:12px;line-height:1.5;text-decoration:none}
+  .i18n-bar a:hover{border-color:var(--cyan,#2fd4c5);color:var(--cyan,#2fd4c5)}
+  .i18n-bar a.on{background:var(--blue,#3ea6ff);border-color:var(--blue,#3ea6ff);color:#06121f}
+  .i18n-bar a.src{border-color:var(--cyan,#2fd4c5);color:var(--cyan,#2fd4c5);font-weight:700}
+  /* /i18n-bar */
 </style>
 </head>
 <body>
@@ -237,6 +249,13 @@ footer a:hover{color:var(--blue)}
       <li><a href="#building">在建</a></li>
       <li><a href="#timeline">里程碑</a></li>
     </ul>
+    <nav class="i18n-bar" aria-label="Language / 语言">
+    <a href="" lang="zh" class="on" aria-current="page">中文</a>
+    <a href="en/" lang="en">EN</a>
+    <a href="ja/" lang="ja">日本語</a>
+    <a href="ko/" lang="ko">한국어</a>
+    <a class="src" href="https://github.com/dujeongil-galaxy/chengdu-metro-16-years" target="_blank" rel="noopener">源码</a>
+  </nav>
   </div>
 </nav>
 
