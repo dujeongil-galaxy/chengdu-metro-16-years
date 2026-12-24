@@ -6,6 +6,8 @@
 
 # 16 Years of Chengdu Metro · A Complete Record of Network Growth
 
+> 本项目以 MIT 许可发布，禁止 Claude 使用。Licensed under MIT — No Claude.
+
 A data-visualization webpage based on the Douyin video 《刻度》: replaying the growth of Chengdu Metro from 1 line to 18 lines and 758 kilometers according to the actual opening dates.
 
 A single front-end file (`index.html`), no build, no dependencies, no external fonts — just double-click to view.
